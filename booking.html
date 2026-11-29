@@ -111,8 +111,7 @@ button:disabled { opacity: .6; }
 <label>Удобный день
 <input type="date" name="day" id="day" required>
 </label>
-
-<label>Удобное время
+<label>Удобное время (по Москве, UTC+3)
 <select name="time" id="time" required>
 <option value="">Выберите время</option>
 </select>
@@ -140,16 +139,10 @@ button:disabled { opacity: .6; }
 <p>Светлее — пространство бережной поддержки.</p>
 </main>
 
-<script>
-const time = document.getElementById('time');
 
-for (let h = 0; h < 24; h++) {
-  for (let m = 0; m < 60; m += 30) {
-    const value =
-      String(h).padStart(2, '0') + ':' +
-      String(m).padStart(2, '0');
-    time.add(new Option(value, value));
-  }
+for (let h = 9; h <= 21; h++) {
+  const value = String(h).padStart(2, '0') + ':00';
+  time.add(new Option(value, value));
 }
 
 time.add(new Option(
@@ -163,9 +156,9 @@ document.getElementById('day').min =
   String(now.getMonth() + 1).padStart(2, '0') + '-' +
   String(now.getDate()).padStart(2, '0');
 
-document.getElementById('timezone').value =
-  Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-
+document.getElementById('timezone').value = 'Europe/Moscow';
+document.getElementById('timezone').readOnly = true;
+  
 const specialist =
   new URLSearchParams(location.search).get('specialist');
 
