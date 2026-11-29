@@ -5,89 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Запись на встречу — Светлее</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #fdfaf6;
-  color: #51473e;
-  font: 17px/1.6 Georgia, serif;
-}
-main {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 28px;
-}
-h1 { font-weight: 400; font-size: 36px; }
-a { color: #776655; }
-form {
-  display: grid;
-  gap: 18px;
-  background: #f4ede4;
-  padding: 24px;
-  border-radius: 18px;
-}
-label {
-  display: grid;
-  gap: 7px;
-  font: 15px Arial, sans-serif;
-}
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #c9bfb2;
-  border-radius: 8px;
-  background: white;
-  color: #51473e;
-  font-size: 16px;
-}
-button {
-  background: #877565;
-  color: white;
-  border: 0;
-  border-radius: 28px;
-  padding: 15px;
-  font-size: 16px;
-}
-button:disabled { opacity: .6; }
-.note { font-size: 14px; }
+*{box-sizing:border-box}
+body{margin:0;background:#fdfaf6;color:#51473e;font:17px/1.6 Georgia,serif}
+main{max-width:700px;margin:24px auto;padding:24px}
+h1{font-weight:400;line-height:1.2}
+a{color:#776655}
+form{display:grid;gap:16px;background:#f4ede4;padding:24px;border-radius:18px}
+label{display:grid;gap:6px;font:15px Arial,sans-serif}
+input,select,button{font-size:16px;padding:12px;border:1px solid #c9bfb2;border-radius:8px}
+input,select{width:100%;min-width:0;background:white;color:#51473e}
+button{background:#877565;color:white;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+nav{display:flex;gap:6px;justify-content:flex-end}
+nav button[aria-pressed=true]{background:#51473e}
+small{font-size:14px}
+@media(max-width:480px){main{padding:16px}form{padding:18px}}
 </style>
 </head>
 <body>
 <main>
-<a href="specialists.html">← К специалистам</a>
-<h1>Записаться на встречу</h1>
-<p>Первые 15 минут знакомства — бесплатно,
-если специалист предлагает такой формат.</p>
-<p>Выберите удобное время.
-Мы свяжемся с вами для согласования встречи.</p>
+<nav aria-label="Language">
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="fr">FR</button>
+<button type="button" data-lang="pt">PT</button>
+</nav>
+
+<a id="back" href="specialists.html" data-t="0"></a>
+<h1 data-t="1"></h1>
+<p data-t="2"></p>
 
 <form id="booking-form">
-<label>Как к вам обращаться?
+
+<label>
+<span data-t="3"></span>
 <input name="name" autocomplete="given-name" required>
 </label>
 
-<label>Специалист
+<label>
+<span data-t="4"></span>
 <select name="specialist" id="specialist" required>
-<option value="">Выберите специалиста</option>
-<option value="anna-anopova">Анна Анопова</option>
-<option value="daria-anikina">Дарья Аникина</option>
+<option value="" data-t="5"></option>
+<option value="anna-anopova" data-t="6"></option>
+<option value="daria-anikina" data-t="7"></option>
 </select>
 </label>
 
-<label>Тип встречи
-<select name="meeting" required>
-<option value="">Выберите тип встречи</option>
-<option>Бесплатное знакомство</option>
-<option>Индивидуальная консультация</option>
+<label>
+<span data-t="8"></span>
+<select name="meeting" id="meeting" required>
+<option value="" data-t="9"></option>
+<option value="intro" data-t="10"></option>
+<option value="consultation" data-t="11"></option>
 </select>
 </label>
 
-<label>Телефон
-<input type="tel" name="phone" autocomplete="tel" required>
+<label>
+<span data-t="12"></span>
+<select id="country" name="country" required></select>
 </label>
 
-<label>Удобный способ связи
-<select name="contact_method" required>
+<label>
+<span data-t="13"></span>
+<input id="dial" name="dial_code" type="tel"
+autocomplete="tel-country-code"
+pattern="\+[1-9][0-9]{0,3}" required>
+</label>
+
+<label>
+<span data-t="14"></span>
+<input name="phone" type="tel"
+autocomplete="tel-national" required>
+</label>
+
+<label>
+<span data-t="15"></span>
+<select name="contact_method" id="contact">
 <option>Telegram</option>
 <option>WhatsApp</option>
 <option>SMS</option>
@@ -96,83 +89,320 @@ button:disabled { opacity: .6; }
 </select>
 </label>
 
-<label>Электронная почта для подтверждения заявки
-<input type="email" name="email" autocomplete="email" required>
+<label>
+<span id="email-label"></span>
+<input type="email" name="email" id="email"
+autocomplete="email">
 </label>
 
-<label>Формат встречи
-<select name="format" required>
-<option>Онлайн</option>
-<option>Очно</option>
-<option>Любой удобный</option>
+<label>
+<span data-t="18"></span>
+<select name="format">
+<option value="online" data-t="19"></option>
+<option value="offline" data-t="20"></option>
+<option value="any" data-t="21"></option>
 </select>
 </label>
 
-<label>Удобный день
+<label>
+<span data-t="22"></span>
 <input type="date" name="day" id="day" required>
 </label>
-<label>Удобное время (по Москве, UTC+3)
+
+<label>
+<span data-t="23"></span>
 <select name="time" id="time" required>
-<option value="">Выберите время</option>
+<option value="" data-t="24"></option>
+<option value="09:00">09:00</option>
+<option value="10:00">10:00</option>
+<option value="11:00">11:00</option>
+<option value="12:00">12:00</option>
+<option value="13:00">13:00</option>
+<option value="14:00">14:00</option>
+<option value="15:00">15:00</option>
+<option value="16:00">16:00</option>
+<option value="17:00">17:00</option>
+<option value="18:00">18:00</option>
+<option value="19:00">19:00</option>
+<option value="20:00">20:00</option>
+<option value="21:00">21:00</option>
+<option value="flexible" data-t="25"></option>
 </select>
 </label>
 
-<label>Ваш часовой пояс
+<label>
+<span data-t="26"></span>
 <input name="timezone" id="timezone" required>
 </label>
 
-<p class="note">
-Выбранное время является пожеланием,
-а не подтверждённой записью.
-</p>
-
-<button type="submit" disabled>
-Отправить заявку
-</button>
-
-<p class="note">
-Форма находится в процессе настройки.
-Отправка заявок пока недоступна.
-</p>
+<small data-t="27"></small>
+<button type="submit" disabled data-t="28"></button>
+<small data-t="29"></small>
 </form>
 
-<p>Светлее — пространство бережной поддержки.</p>
+<p data-t="30"></p>
 </main>
 
-
 <script>
-const time = document.getElementById('time');
+const texts = {
+ru: [
+'← К специалистам',
+'Записаться на встречу',
+'Первые 15 минут знакомства бесплатны, если специалист предлагает такой формат.',
+'Как к вам обращаться?',
+'Специалист',
+'Выберите специалиста',
+'Анна Анопова',
+'Дарья Аникина',
+'Тип встречи',
+'Выберите тип встречи',
+'Бесплатное знакомство',
+'Индивидуальная консультация',
+'Страна телефонного номера',
+'Международный код',
+'Номер телефона без кода страны',
+'Удобный способ связи',
+'Электронная почта (необязательно)',
+'Электронная почта (обязательно)',
+'Формат встречи',
+'Онлайн',
+'Очно',
+'Любой удобный',
+'Удобный день (по Москве)',
+'Удобное время (Москва, UTC+3)',
+'Выберите время',
+'Готов(а) согласовать другое время',
+'Ваш часовой пояс',
+'Выбранное время — пожелание, а не подтверждённая запись.',
+'Отправить заявку',
+'Отправка заявок пока недоступна: форма настраивается.',
+'Светлее — пространство бережной поддержки.',
+'Выберите страну',
+'Другая страна'
+],
+en: [
+'← Back to specialists',
+'Book a session',
+'The first 15-minute introduction is free if your specialist offers it.',
+'What should we call you?',
+'Specialist',
+'Choose a specialist',
+'Anna Anopova',
+'Daria Anikina',
+'Type of session',
+'Choose a session type',
+'Free introduction',
+'Individual consultation',
+'Country of your phone number',
+'International dialling code',
+'Phone number without country code',
+'Preferred contact method',
+'Email (optional)',
+'Email (required)',
+'Session format',
+'Online',
+'In person',
+'Either',
+'Preferred date (Moscow time)',
+'Preferred time (Moscow, UTC+3)',
+'Choose a time',
+'I can arrange another time',
+'Your time zone',
+'Your preferred time is not a confirmed appointment.',
+'Send request',
+'Requests cannot be sent yet: the form is being set up.',
+'Brighter — a space for thoughtful support.',
+'Choose a country',
+'Other country'
+],
+fr: [
+'← Retour aux spécialistes',
+'Prendre rendez-vous',
+'Le premier échange de 15 minutes est gratuit si votre spécialiste le propose.',
+'Comment pouvons-nous vous appeler ?',
+'Spécialiste',
+'Choisissez un spécialiste',
+'Anna Anopova',
+'Daria Anikina',
+'Type de rendez-vous',
+'Choisissez le type de rendez-vous',
+'Premier échange gratuit',
+'Consultation individuelle',
+'Pays de votre numéro de téléphone',
+'Indicatif international',
+'Numéro sans indicatif international',
+'Moyen de contact préféré',
+'E-mail (facultatif)',
+'E-mail (obligatoire)',
+'Format du rendez-vous',
+'En ligne',
+'En présentiel',
+'Les deux me conviennent',
+'Date souhaitée (heure de Moscou)',
+'Heure souhaitée (Moscou, UTC+3)',
+'Choisissez une heure',
+'Je peux convenir d’un autre horaire',
+'Votre fuseau horaire',
+'Le créneau souhaité ne constitue pas une réservation confirmée.',
+'Envoyer la demande',
+'L’envoi des demandes est temporairement indisponible.',
+'Brighter — un espace de soutien bienveillant.',
+'Choisissez un pays',
+'Autre pays'
+],
+pt: [
+'← Voltar aos especialistas',
+'Marcar uma consulta',
+'A primeira conversa de 15 minutos é gratuita se o especialista oferecer essa opção.',
+'Como prefere que lhe chamemos?',
+'Especialista',
+'Escolha um especialista',
+'Anna Anopova',
+'Daria Anikina',
+'Tipo de encontro',
+'Escolha o tipo de encontro',
+'Conversa inicial gratuita',
+'Consulta individual',
+'País do seu número de telefone',
+'Indicativo internacional',
+'Número sem indicativo internacional',
+'Meio de contacto preferido',
+'E-mail (opcional)',
+'E-mail (obrigatório)',
+'Formato da consulta',
+'Online',
+'Presencial',
+'Qualquer um',
+'Data pretendida (hora de Moscovo)',
+'Hora pretendida (Moscovo, UTC+3)',
+'Escolha uma hora',
+'Posso combinar outro horário',
+'O seu fuso horário',
+'O horário pretendido não constitui uma marcação confirmada.',
+'Enviar pedido',
+'O envio de pedidos ainda não está disponível.',
+'Brighter — um espaço de apoio acolhedor.',
+'Escolha um país',
+'Outro país'
+]
+};
 
-for (let h = 9; h <= 21; h++) {
-  const value = String(h).padStart(2, '0') + ':00';
-  time.add(new Option(value, value));
+const codes = {
+RU:7,BY:375,KZ:7,UA:380,
+FR:33,PT:351,ES:34,DE:49,
+IT:39,GB:44,US:1,CA:1,
+NO:47,NL:31,CH:41,BE:32,
+FI:358,SE:46,PL:48,TR:90,
+GE:995,AM:374,IL:972,AE:971,
+ID:62,TH:66,AU:61,BR:55,
+IN:91,JP:81,CN:86,MX:52,
+AR:54,IE:353,AT:43,CZ:420,
+GR:30,DK:45,IS:354,EE:372,
+LV:371,LT:370,CY:357,RS:381,
+ME:382,HR:385,SI:386,HU:36,
+RO:40,BG:359,SK:421,MD:373,
+UZ:998,KG:996,AZ:994,VN:84,
+MY:60,SG:65,PH:63,NZ:64,
+ZA:27,EG:20,MA:212
+};
+
+const $ = id => document.getElementById(id);
+const p = new URLSearchParams(location.search);
+let lang = 'ru';
+
+function updateEmail(){
+const required = $('contact').value === 'Email';
+$('email').required = required;
+$('email-label').textContent =
+texts[lang][required ? 17 : 16];
 }
 
-time.add(new Option(
-  'Готов(а) согласовать другое время',
-  'flexible'
-));
+function render(l){
+lang = Object.prototype.hasOwnProperty.call(texts,l)
+? l : 'ru';
 
-const now = new Date();
-document.getElementById('day').min =
-  now.getFullYear() + '-' +
-  String(now.getMonth() + 1).padStart(2, '0') + '-' +
-  String(now.getDate()).padStart(2, '0');
+const t = texts[lang];
+document.documentElement.lang = lang;
+document.title = t[1] + ' — ' +
+(lang === 'ru' ? 'Светлее' : 'Brighter');
 
-document.getElementById('timezone').value = 'Europe/Moscow';
-document.getElementById('timezone').readOnly = true;
-  
-const specialist =
-  new URLSearchParams(location.search).get('specialist');
+document.querySelectorAll('[data-t]').forEach(e=>{
+e.textContent = t[Number(e.dataset.t)];
+});
 
-if (specialist) {
-  document.getElementById('specialist').value = specialist;
+document.querySelectorAll('[data-lang]').forEach(e=>{
+e.setAttribute('aria-pressed',
+String(e.dataset.lang === lang));
+});
+
+const c = $('country');
+const old = c.value;
+let names;
+
+try{
+names = new Intl.DisplayNames([lang],{type:'region'});
+}catch(e){}
+
+c.replaceChildren(new Option(t[31],''));
+
+Object.entries(codes)
+.map(([k,v])=>[k,v,names ? names.of(k) : k])
+.sort((a,b)=>a[2].localeCompare(b[2],lang))
+.forEach(([k,v,n])=>{
+c.add(new Option(n+' (+'+v+')',k));
+});
+
+c.add(new Option(t[32],'other'));
+c.value = old || '';
+
+$('back').href = 'specialists.html?lang='+lang;
+updateEmail();
 }
 
-document.getElementById('booking-form')
-  .addEventListener('submit', function(e) {
-    e.preventDefault();
-  });
+$('country').addEventListener('change',()=>{
+$('dial').value = codes[$('country').value]
+? '+'+codes[$('country').value] : '';
+});
+
+$('contact').addEventListener('change',updateEmail);
+
+document.querySelectorAll('[data-lang]').forEach(b=>{
+b.addEventListener('click',()=>{
+render(b.dataset.lang);
+p.set('lang',lang);
+history.replaceState(null,'','?'+p.toString());
+});
+});
+
+const parts = new Intl.DateTimeFormat('en-CA',{
+timeZone:'Europe/Moscow',
+year:'numeric',
+month:'2-digit',
+day:'2-digit'
+}).formatToParts(new Date());
+
+const date = Object.fromEntries(
+parts.map(x=>[x.type,x.value])
+);
+
+$('day').min =
+date.year+'-'+date.month+'-'+date.day;
+
+$('timezone').value =
+Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+
+for(const id of ['specialist','meeting']){
+const v = p.get(id);
+if(v && Array.from($(id).options).some(o=>o.value===v)){
+$(id).value = v;
+}
+}
+
+$('booking-form').addEventListener('submit',e=>{
+e.preventDefault();
+});
+
+render(p.get('lang') || 'ru');
 </script>
 </body>
 </html>
