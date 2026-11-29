@@ -140,6 +140,9 @@ button:disabled { opacity: .6; }
 </main>
 
 
+<script>
+const time = document.getElementById('time');
+
 for (let h = 9; h <= 21; h++) {
   const value = String(h).padStart(2, '0') + ':00';
   time.add(new Option(value, value));
