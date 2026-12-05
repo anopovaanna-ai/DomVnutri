@@ -1,0 +1,40 @@
+.specialist-events {
+  margin: 20px 0;
+  padding: 14px 18px;
+  color: #51473e;
+  background: #fffaf4;
+  border: 1px solid #e6d9cd;
+  border-radius: 14px;
+}
+.specialist-events summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.specialist-events ul {
+  margin: 12px 0 0;
+  padding-inline-start: 22px;
+}
+.specialist-events li + li {
+  margin-top: 10px;
+}
+.specialist-events p {
+  margin: 12px 0 0;
+}
+.specialist-events a {
+  color: inherit;
+  text-decoration: underline;
+}
+.specialist-events [lang] {
+  display: none;
+}
+html:not([lang]), html[lang="ru"] {
+  --specialist-events-ru: inline;
+}
+.specialist-events [lang="ru"] {
+  display: var(--specialist-events-ru, none);
+}
+html[lang="en"] .specialist-events [lang="en"],
+html[lang="fr"] .specialist-events [lang="fr"],
+html[lang="pt"] .specialist-events [lang="pt"] {
+  display: inline;
+}
