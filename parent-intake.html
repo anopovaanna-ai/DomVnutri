@@ -44,9 +44,9 @@
 </form>
 <details id="server-test" style="border:1px solid #e3dace;border-radius:14px;padding:17px 20px;margin-top:30px;background:#fffdf9">
 <summary style="cursor:pointer;font-weight:600">Серверная проверка для специалиста</summary>
-<p class="sub" style="margin-top:12px">Отправляет только постоянную вымышленную тестовую запись, без ответов из анкеты, и проверяет уведомление на почту. Для проверки требуется одноразовый по категории тестовый код.</p>
+<p class="sub" style="margin-top:12px">Отправляет только постоянную вымышленную тестовую запись, без ответов из анкеты, и проверяет уведомления на почту и в Telegram. Для проверки требуется одноразовый по категории тестовый код.</p>
 <label class="field"><span>Тестовый код</span><input id="server-code" type="password" autocomplete="off" maxlength="32" placeholder="Код специалиста"></label>
-<button id="server-send" class="primary" type="button">Проверить сохранение и уведомление</button>
+<button id="server-send" class="primary" type="button">Проверить сохранение и уведомления</button>
 <p id="server-result" role="status" style="margin:15px 0 0"></p></details>
 <footer><p>Анна Анопова · Психолог, арт-терапевт</p><p>Светлее — пространство психологической поддержки</p></footer>
 </main><script>
@@ -58,11 +58,11 @@ form.addEventListener('input',()=>{result.hidden=true;});
 const serverBtn=document.getElementById('server-send'),serverCode=document.getElementById('server-code'),serverResult=document.getElementById('server-result');
 serverBtn.addEventListener('click',async()=>{
  const token=serverCode.value.trim(); if(token.length!==32){serverResult.textContent='Введите тестовый код.';return;}
- serverBtn.disabled=true;serverResult.textContent='Проверяем сохранение и уведомление…';
+ serverBtn.disabled=true;serverResult.textContent='Проверяем сохранение и уведомления…';
  try{
  const res=await fetch('https://txmsrdbuodqvdiyxmikf.supabase.co/functions/v1/svetlee-intake-test',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4bXNyZGJ1b2RxdmRpeXhtaWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4ODcwMzEsImV4cCI6MjEwOTQ2MzAzMX0.Poz5JqkWPpOEuD6jzOd2hPbvsWpi7wbboVd4V7abL28','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4bXNyZGJ1b2RxdmRpeXhtaWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4ODcwMzEsImV4cCI6MjEwOTQ2MzAzMX0.Poz5JqkWPpOEuD6jzOd2hPbvsWpi7wbboVd4V7abL28','x-intake-test-token':token},body:JSON.stringify({category:'parent'})});
  const data=await res.json().catch(()=>({}));
- if(data.saved){serverResult.textContent=data.mail_sent?'Тестовая запись сохранена. Почтовый сервер принял уведомление.':'Тестовая запись сохранена. Уведомление пока не отправлено — требуется проверка почтовой настройки.';}
+ if(data.saved){serverResult.textContent='Тестовые ответы сохранены. Почта: '+(data.mail_sent?'сервер принял уведомление':'отправка не подтверждена')+'. Telegram: '+(data.telegram_sent?'уведомление принято':'отправка не подтверждена')+'.';}
  else if(data.code==='ALREADY_TESTED'){serverResult.textContent='Проверка этой категории уже выполнена; повторное уведомление не отправляется.';}
  else if(data.code==='TOKEN'){serverResult.textContent='Тестовый код не подходит.';}
  else{serverResult.textContent='Сохранение не удалось (код '+(data.code||res.status)+'). Реальные ответы не отправлялись.';}
