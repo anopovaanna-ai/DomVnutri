@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Первичная анкета для родителей — Светлее</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#39362f;font:16px/1.6 Arial,sans-serif}a{color:inherit}header{border-bottom:1px solid #e6ddd1;padding:20px max(24px,calc((100vw - 1060px)/2));background:#f7f2eb}header a{text-decoration:none;font:28px Georgia,serif;color:#57584b;letter-spacing:-.03em}main{max-width:760px;padding:36px 22px 65px;margin:auto}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.16;color:#454638}h1{font-size:clamp(35px,5vw,47px);margin:0 0 16px}h2{font-size:27px;margin:0 0 8px}p{margin:0 0 16px}.intro{font-size:17px;color:#625b51}.notice{padding:14px 18px;border-left:3px solid #8b7967;background:#f0e9df;border-radius:4px 10px 10px 4px;margin:24px 0;color:#50473e;font-size:15px}.notice strong{display:block;color:#52483e}section{margin:20px 0;background:#fffdf9;border:1px solid #e3dace;border-radius:17px;padding:27px}.sub{color:#69635a;font-size:15px;margin-bottom:22px}.field{display:block;margin:0 0 20px;font-weight:500;line-height:1.5}.field:last-child{margin-bottom:0}.field>span{display:block;margin-bottom:8px}.hint{font-size:14px;color:#746b60;font-weight:400;display:block;margin:4px 0 0}input,select,textarea{width:100%;border:1px solid #cfc6ba;border-radius:9px;padding:12px 14px;background:#fff;color:#39362f;font:inherit;outline:none}textarea{min-height:100px;resize:vertical;display:block}input:focus,select:focus,textarea:focus{border-color:#777a65;box-shadow:0 0 0 3px #777a6522}select{appearance:auto}::placeholder{color:#8f877c}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair .field{margin-bottom:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}button{border:0;border-radius:30px;padding:14px 23px;font:600 16px Arial;cursor:pointer}button.primary{background:#676b59;color:white}button.secondary{border:1px solid #d5ccbf;background:transparent;color:#57584b}button:focus-visible,a:focus-visible{outline:2px solid #747764;outline-offset:3px}#result{color:#545e45;background:#edf0e7;padding:15px 19px;border-radius:10px}#result[hidden]{display:none}footer{margin-top:30px;padding:20px 0;border-top:1px solid #e2d9ce;font-size:14px;color:#6c645a}footer p{margin:2px 0}@media(max-width:540px){main{padding:27px 15px 45px}section{padding:19px 16px}.pair{grid-template-columns:1fr;gap:0}header{padding:16px 19px}.actions button{width:100%}}
+</style>
+</head><body>
+<header><a href="index.html">Светлее</a></header>
+<main>
+<h1>Первичная анкета для родителей</h1>
+<p class="intro">Прежде чем начать психологическое сопровождение ребёнка, мне важно лучше понять его мир, интересы, сильные стороны и то, с чем сейчас бывает трудно. Пожалуйста, заполните анкету самостоятельно, в удобном для вас объёме. Здесь нет правильных или неправильных ответов.</p>
+<div class="notice" role="note"><strong>Предпросмотр для специалиста</strong>Форма пока работает только в тестовом режиме. Пожалуйста, используйте вымышленные ответы, не вводите реальные сведения о ребёнке. Данные не отправляются и не сохраняются сайтом.</div>
+<form autocomplete="off" id="intake">
+<section><h2>О ребёнке</h2><p class="sub">Несколько общих сведений для знакомства.</p>
+<div class="pair">
+<label class="field"><span>Имя или согласованное обозначение ребёнка</span><input id="child" type="text" maxlength="80" placeholder="Например, ребёнок А"></label>
+<label class="field"><span>Возраст ребёнка *</span><input id="age" type="number" min="1" max="17" required placeholder="Возраст в годах"></label>
+</div>
+<label class="field"><span>Кто заполняет анкету? *</span><select id="role" required><option value="">Выберите вариант</option><option>Мама</option><option>Папа</option><option>Другой законный представитель</option></select></label>
+<label class="field"><span>Страна, регион и часовой пояс проживания ребёнка</span><input id="location" type="text" maxlength="150" placeholder="Страна, штат или регион"><small class="hint">Точный адрес не нужен.</small></label>
+</section>
+<section><h2>Что важно понять сейчас</h2><p class="sub">Расскажите о том, что замечаете вы.</p>
+<label class="field"><span>Что вас беспокоит сейчас? Когда вы впервые это заметили?</span><textarea id="concerns" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>В каких ситуациях ребёнку особенно сложно?</span><textarea id="situations" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>Что помогает ребёнку справляться? Что ему нравится, что хорошо получается?</span><textarea id="strengths" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>Как складываются отношения со сверстниками и взрослыми?</span><textarea id="relationships" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+</section>
+<section><h2>Семья и жизненный контекст</h2>
+<label class="field"><span>Какие изменения происходили в семье или жизни ребёнка? Как он на них реагирует?</span><textarea id="changes" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>Как организовано проживание и общение с родителями?</span><textarea id="family" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>Есть ли особенности развития или предыдущий опыт психологической помощи, которые важно учесть?</span><textarea id="experience" maxlength="4000" placeholder="По желанию"></textarea><small class="hint">Чувствительные сведения о здоровье, диагнозах и лечении лучше обсудить лично.</small></label>
+</section>
+<section><h2>Ваши ожидания</h2>
+<label class="field"><span>Каких изменений вы ожидаете? Чего, по вашему мнению, хочет сам ребёнок?</span><textarea id="goals" maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+<label class="field"><span>Что ещё важно знать специалисту?</span><textarea id="other" maxlength="4000" placeholder="По желанию"></textarea></label>
+</section>
+<p class="sub">* Обязательные поля для тестовой проверки формы. Остальные вопросы можно пропустить.</p>
+<div class="actions"><button type="submit" class="primary">Проверить анкету (тест)</button><button type="reset" class="secondary">Очистить поля</button></div>
+<div role="status" id="result" hidden tabindex="-1">Тест завершён. Обязательные поля заполнены. Никакие ответы не отправлены и не сохранены сайтом.</div>
+</form>
+<footer><p>Анна Анопова · Психолог, арт-терапевт</p><p>Светлее — пространство психологической поддержки</p></footer>
+</main><script>
+const form=document.getElementById('intake'),result=document.getElementById('result');
+form.addEventListener('submit',e=>{e.preventDefault();result.hidden=false;result.focus();});
+form.addEventListener('reset',()=>{result.hidden=true;});
+form.addEventListener('input',()=>{result.hidden=true;});
+</script></body></html>
