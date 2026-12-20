@@ -11,31 +11,33 @@
 </head><body>
 <header><a href="index.html">Светлее</a></header>
 <main><p><a href="intake.html">К выбору анкеты</a></p><h1>Первичная анкета для взрослых</h1><p class="intro">Эта короткая анкета поможет подготовить организационную часть первой встречи. Личную историю и вопросы, с которыми вы обращаетесь, можно обсудить лично.</p><div class="notice" role="note"><strong>Предпросмотр для специалиста</strong>Анкета не запрашивает контакты, сведения о здоровье или семейную историю. Имя в тестовой версии — только вымышленное. Пока ответы не отправляются и не сохраняются сайтом: используйте только тестовые варианты.</div><form autocomplete="off" id="intake"><section><h2>Для идентификации</h2><label class="field"><span>Имя и фамилия взрослого *</span><input id="client-name" required type="text" maxlength="100" placeholder="Вымышленное имя для теста" autocomplete="off"></label><p class="sub">В тестовой версии укажите только вымышленное имя. Поле не отправляется и не сохраняется.</p></section><section><h2>Первое знакомство</h2><label class="field"><span>Что вам хотелось бы узнать на первой встрече? *</span><select id="purpose" required><option value="">Выберите вариант</option><option>Как устроено консультирование</option><option>Как используется арт-терапия</option><option>Как проходят регулярные встречи</option><option>Хочу сначала познакомиться</option><option>Предпочитаю обсудить лично</option></select></label><label class="field"><span>Какое общее направление вам интересно?</span><select id="topic"><option value="">Выберите вариант</option><option>Самопознание и личное развитие</option><option>Общение и отношения</option><option>Творческие практики</option><option>Пока не определились</option><option>Предпочитаю обсудить лично</option></select></label><label class="field"><span>Какой подход вам интересен?</span><select id="approach"><option value="">Выберите вариант</option><option>Беседа</option><option>Творческие упражнения</option><option>Сочетание беседы и творчества</option><option>Готовы обсудить</option></select></label></section><section><h2>Организация встречи</h2><label class="field"><span>Какой формат встречи вам удобнее? *</span><select id="format" required><option value="">Выберите вариант</option><option>Онлайн</option><option>Очно</option><option>Готовы обсудить</option></select></label><label class="field"><span>В какое время вам обычно удобнее встречаться?</span><select id="time"><option value="">Выберите вариант</option><option>Утро</option><option>День</option><option>Вечер</option><option>Любое время</option></select></label><label class="field"><span>Какие дни вам удобнее?</span><select id="weekday"><option value="">Выберите вариант</option><option>Будни</option><option>Выходные</option><option>Любые дни</option></select></label><label class="field"><span>Какую регулярность вы рассматриваете?</span><select id="frequency"><option value="">Выберите вариант</option><option>Разовая встреча</option><option>Раз в неделю</option><option>Два раза в неделю</option><option>Пока не определились</option></select></label></section><p class="sub">* Обязательные поля. Остальные вопросы можно пропустить.</p><div class="actions"><button type="submit" class="primary">Проверить анкету (тест)</button><button type="reset" class="secondary">Очистить поля</button></div><div role="status" id="result" hidden tabindex="-1">Тест завершён. Ответы не отправлены и не сохранены сайтом.</div></form>
-<details id="server-test" style="border:1px solid #e3dace;border-radius:14px;padding:17px 20px;margin-top:30px;background:#fffdf9">
-<summary style="cursor:pointer;font-weight:600">Серверная проверка для специалиста</summary>
-<p class="sub" style="margin-top:12px">Отправляет только постоянную вымышленную тестовую запись, без ответов из анкеты, и проверяет уведомления на почту и в Telegram. Для проверки требуется одноразовый по категории тестовый код.</p>
-<label class="field"><span>Тестовый код</span><input id="server-code" type="password" autocomplete="off" maxlength="32" placeholder="Код специалиста"></label>
-<button id="server-send" class="primary" type="button">Проверить сохранение и уведомления</button>
-<p id="server-result" role="status" style="margin:15px 0 0"></p></details>
+
 <footer><p>Анна Анопова · Психолог, арт-терапевт</p><p>Светлее — пространство психологической поддержки</p></footer>
 </main><script>
 const form=document.getElementById('intake'),result=document.getElementById('result');
-form.addEventListener('submit',e=>{e.preventDefault();result.hidden=false;result.focus();});
+
 form.addEventListener('reset',()=>{result.hidden=true;});
 form.addEventListener('input',()=>{result.hidden=true;});
 
-const serverBtn=document.getElementById('server-send'),serverCode=document.getElementById('server-code'),serverResult=document.getElementById('server-result');
-serverBtn.addEventListener('click',async()=>{
- const token=serverCode.value.trim(); if(token.length!==32){serverResult.textContent='Введите тестовый код.';return;}
- serverBtn.disabled=true;serverResult.textContent='Проверяем сохранение и уведомления…';
+const testMode=new URLSearchParams(location.search).get('test')==='1';
+const submitButton=form.querySelector('button[type=submit]');
+function updateTestButton(){if(testMode)submitButton.textContent=String('Отправить тестовую анкету');}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(submitButton.disabled)return;
+ result.hidden=false;result.focus();
+ if(!testMode){result.textContent=String('Тест завершён. Ответы не отправлены и не сохранены сайтом.');return;}
+ const token=(window.prompt(String('Введите разовый тестовый код. Будет отправлена только вымышленная запись, без ответов анкеты.'))||'').trim();
+ if(token.length!==32){result.textContent=String('Введите тестовый код.');return;}
+ submitButton.disabled=true;result.textContent='Проверяем сохранение и уведомления…';
  try{
  const res=await fetch('https://txmsrdbuodqvdiyxmikf.supabase.co/functions/v1/svetlee-intake-test',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4bXNyZGJ1b2RxdmRpeXhtaWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4ODcwMzEsImV4cCI6MjEwOTQ2MzAzMX0.Poz5JqkWPpOEuD6jzOd2hPbvsWpi7wbboVd4V7abL28','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4bXNyZGJ1b2RxdmRpeXhtaWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4ODcwMzEsImV4cCI6MjEwOTQ2MzAzMX0.Poz5JqkWPpOEuD6jzOd2hPbvsWpi7wbboVd4V7abL28','x-intake-test-token':token},body:JSON.stringify({category:'adult'})});
  const data=await res.json().catch(()=>({}));
- if(data.saved){serverResult.textContent='Тестовые ответы сохранены. Почта: '+(data.mail_sent?'сервер принял уведомление':'отправка не подтверждена')+'. Telegram: '+(data.telegram_sent?'уведомление принято':'отправка не подтверждена')+'.';}
- else if(data.code==='ALREADY_TESTED'){serverResult.textContent='Проверка этой категории уже выполнена; повторное уведомление не отправляется.';}
- else if(data.code==='TOKEN'){serverResult.textContent='Тестовый код не подходит.';}
- else{serverResult.textContent='Сохранение не удалось (код '+(data.code||res.status)+'). Реальные ответы не отправлялись.';}
- }catch{serverResult.textContent='Сервер недоступен. Реальные ответы не отправлялись.';}
- finally{serverCode.value='';serverBtn.disabled=false;}
+ if(data.saved){result.textContent='Тестовые ответы сохранены. Почта: '+(data.mail_sent?'сервер принял уведомление':'отправка не подтверждена')+'. Telegram: '+(data.telegram_sent?'уведомление принято':'отправка не подтверждена')+'.';}
+ else if(data.code==='ALREADY_TESTED'){result.textContent='Проверка этой категории уже выполнена; повторное уведомление не отправляется.';}
+ else if(data.code==='TOKEN'){result.textContent='Тестовый код не подходит.';}
+ else{result.textContent='Сохранение не удалось (код '+(data.code||res.status)+'). Реальные ответы не отправлялись.';}
+ }catch{result.textContent='Сервер недоступен. Реальные ответы не отправлялись.';}
+ finally{submitButton.disabled=false;}
 });
+updateTestButton();
 </script></body></html>
